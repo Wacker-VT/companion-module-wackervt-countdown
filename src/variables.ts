@@ -1,0 +1,37 @@
+import type { ModuleInstance } from './main.js'
+
+export function registerVariables(self: ModuleInstance): void {
+	self.setVariableDefinitions({
+		connected: { name: 'Connected to the timer (true/false)' },
+		time: { name: 'Time as hh:mm:ss (with "-" in overtime)' },
+		time_short: { name: 'Time as mm:ss, from 1 hour as h:mm:ss (with "-" in overtime)' },
+		hours: { name: 'Hours (2 digits)' },
+		minutes: { name: 'Minutes (2 digits, 00-59)' },
+		seconds: { name: 'Seconds (2 digits)' },
+		total_seconds: { name: 'Remaining time in seconds (negative in overtime)' },
+		total_minutes: { name: 'Remaining time in whole minutes (negative in overtime)' },
+		state: { name: 'Play state: PLAYING, PAUSED, STOPPED (OFFLINE when not connected)' },
+		state_short: { name: 'Play state, short: RUN, PAUSE, STOP (OFF when not connected)' },
+		display: { name: 'Display mode: TIMER, CLOCK, BLACK, TEST' },
+		message_active: { name: 'A message (subtle or alert) is shown (true/false)' },
+		alert_active: { name: 'The prominent alert message is shown (true/false) - needs UPDATEMODE 3' },
+		clock_style: { name: 'Clock style: DIGITAL or ANALOG - needs UPDATEMODE 3' },
+		mode: { name: 'Timer mode: COUNTDOWN or STOPWATCH - needs UPDATEMODE 3' },
+		overtime: { name: 'Time is over / in overtime (true/false)' },
+		timewarp: { name: 'Timewarp in percent (100 = normal) - needs UPDATEMODE 3' },
+		overlay: { name: 'Clock overlay on the output is active (true/false) - needs UPDATEMODE 3' },
+		duration: { name: 'Loaded duration as hh:mm:ss - needs UPDATEMODE 3' },
+		target: { name: 'Target time of a "count to time" run, e.g. 18:30 - needs UPDATEMODE 3' },
+		message_text: { name: 'Text of the message / alert currently shown (empty if none) - needs a timer version that sends MSGTEXT' },
+		shown: { name: 'What the output shows: timer text or clock time (empty for black output, small test pattern for the test image)' },
+		shown_hours: { name: 'Hours of what the output shows (empty for black output; coloured square for the test image)' },
+		shown_minutes: { name: 'Minutes of what the output shows (empty for black output; coloured square for the test image)' },
+		shown_seconds: { name: 'Seconds of what the output shows (empty if none; coloured square for the test image)' },
+		shown_sign: { name: 'Sign of what the output shows: "-" in overtime, otherwise empty; clock symbol for the analog clock' },
+		shown_sign_plus: { name: 'Sign of what the output shows: "+" or "-" for the timer, empty for clock; clock symbol for the analog clock' },
+		sign: { name: 'Sign: "-" in overtime, otherwise empty' },
+		sign_plus: { name: 'Sign: "-" in overtime, otherwise "+"' },
+		app_version: { name: 'Version reported by the timer application' },
+		update_mode: { name: 'Status feedback format in use (1, 2 or 3)' },
+	})
+}

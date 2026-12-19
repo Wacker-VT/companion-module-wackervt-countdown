@@ -1,0 +1,76 @@
+name: Release
+
+# Builds the module package when a version tag (v*) is pushed or a release is published,
+# and attaches it to that release with fixed file names (no version number in the name),
+# so that .../releases/latest/download/companion-module-wackervt-countdown.tgz never changes.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Determine tag and check it against package.json
+        id: ver
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "release" ]; then
+            TAG="${{ github.event.release.tag_name }}"
+          fi
+          PKG="$(node -p "require('./package.json').version")"
+          echo "Tag: ${TAG}  package.json version: ${PKG}"
+          if [ "${TAG}" != "v${PKG}" ]; then
+            echo "::error title=Tag and version do not match::The tag is '${TAG}' but package.json has version '${PKG}'. Set the version in package.json to '${TAG#v}' (or create the tag 'v${PKG}'), commit, and tag again."
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable Yarn
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Build module package
+        run: yarn package
+
+      - name: Rename package and create checksum
+        shell: bash
+        run: |
+          set -e
+          ls -l *.tgz
+          COUNT="$(ls -1 *.tgz | wc -l)"
+          if [ "${COUNT}" -ne 1 ]; then
+            echo "::error title=Unexpected build result::Expected exactly one .tgz after 'yarn package', found ${COUNT}."
+            exit 1
+          fi
+          mv *.tgz companion-module-wackervt-countdown.tgz
+          sha256sum companion-module-wackervt-countdown.tgz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attach files to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          files: |
+            companion-module-wackervt-countdown.tgz
+            SHA256SUMS.txt
