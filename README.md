@@ -41,7 +41,13 @@ Empfohlen ist die jeweils aktuelle Version von WVT Countdown (ab 1.13.0 meldet d
 
 Ausführliche Hilfe: [companion/HELP.md](./companion/HELP.md) (Englisch, erscheint auch in Companion).
 
-Lizenz: MIT
+## Lizenz und Haftung
+
+**Lizenz:** Das Modul ist kostenlos. Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Die Bezeichnungen „Wacker Veranstaltungstechnik“ und „WVT“, das WACKER-Logo und das Programm-Icon sind nicht Gegenstand der Lizenz. Lizenzen der verwendeten Fremdsoftware: [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
+
+**Haftung:** Die Software wird unentgeltlich und ohne Gewährleistung zur Verfügung gestellt; die Nutzung erfolgt auf eigene Verantwortung. Der Urheber haftet nur für Vorsatz und grobe Fahrlässigkeit. Unberührt bleibt die Haftung für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie nach dem Produkthaftungsgesetz. Für den Einsatz bei Veranstaltungen wird empfohlen, die Software vorab zu testen und eine Rückfallebene vorzusehen. Ein Anspruch auf Support oder Updates besteht nicht.
+
+Kontakt: Stefan Wacker, Wacker Veranstaltungstechnik, Dorsten, stefan@wacker-vt.de
 
 ---
 
@@ -86,4 +92,10 @@ The current version of WVT Countdown is recommended (from 1.13.0 the program rep
 
 Detailed help: [companion/HELP.md](./companion/HELP.md) (also shown inside Companion).
 
-License: MIT
+## License and liability
+
+**License:** The module is free of charge. The source code is licensed under the [MIT License](LICENSE). The names "Wacker Veranstaltungstechnik" and "WVT", the WACKER logo and the program icon are not covered by the license. Licenses of the third-party software used: [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
+
+**Disclaimer:** The software is provided free of charge and without warranty. Use is at your own risk. The author is liable only for intent and gross negligence; liability for injury to life, body or health and under product liability law remains unaffected. For use at events it is recommended to test the software beforehand and to have a fallback in place. There is no entitlement to support or updates.
+
+Contact: Stefan Wacker, Wacker Veranstaltungstechnik, Dorsten, Germany, stefan@wacker-vt.de
